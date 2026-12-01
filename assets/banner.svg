@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="880" height="260" role="img" aria-label="Matthew24dev: backend, databases, networking">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="85%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="880" height="260" rx="12" fill="#04070a"/>
+  <rect width="880" height="260" rx="12" fill="url(#glow)"/>
+
+  <!-- stars -->
+  <g fill="#d7e6ea">
+    <circle cx="36" cy="30" r="1.1" opacity=".7"/>
+    <circle cx="112" cy="214" r="1" opacity=".5"/>
+    <circle cx="188" cy="24" r="1.3" opacity=".8"/>
+    <circle cx="302" cy="236" r="1" opacity=".5"/>
+    <circle cx="420" cy="22" r="1.1" opacity=".6"/>
+    <circle cx="560" cy="44" r="1.4" opacity=".8"/>
+    <circle cx="610" cy="206" r="1" opacity=".5"/>
+    <circle cx="672" cy="28" r="1" opacity=".6"/>
+    <circle cx="730" cy="120" r="1.2" opacity=".7"/>
+    <circle cx="776" cy="232" r="1.3" opacity=".8"/>
+    <circle cx="820" cy="64" r="1" opacity=".6"/>
+    <circle cx="846" cy="168" r="1.1" opacity=".5"/>
+    <circle cx="640" cy="150" r=".9" opacity=".5"/>
+    <circle cx="520" cy="228" r=".9" opacity=".4"/>
+    <circle cx="840" cy="22" r="1.2" opacity=".7"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="470" cy="56" r="1.5" opacity=".9"/>
+    <circle cx="700" cy="76" r="1.3" opacity=".8"/>
+    <circle cx="790" cy="190" r="1.6" opacity=".9"/>
+    <circle cx="590" cy="120" r="1.1" opacity=".7"/>
+    <circle cx="250" cy="30" r="1.2" opacity=".7"/>
+  </g>
+
+  <rect x=".5" y=".5" width="879" height="259" rx="12" fill="none" stroke="#143039"/>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+    <text x="48" y="64" font-size="15" fill="#7f98a1">$ whoami</text>
+    <text x="48" y="142" font-size="54" font-weight="700" fill="#d7e6ea"><tspan fill="#22d3ee">&gt;_</tspan> Matthew24dev</text>
+    <text x="48" y="184" font-size="20" fill="#7f98a1">backend &#183; databases &#183; networking</text>
+    <text x="48" y="226" font-size="14" fill="#7f98a1">B.Tech CS, 4th year   |   open to client projects</text>
+  </g>
+</svg>

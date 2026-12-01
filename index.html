@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew24dev | Backend &amp; Full-Stack Developer</title>
+<meta name="description" content="Matthew, 4th-year B.Tech CS student. Backend APIs, databases and full-stack software in Java, Python, JavaScript and more.">
+<meta name="theme-color" content="#04070a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://matthew24dev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthew24dev.github.io/">
+<meta property="og:title" content="Matthew24dev | Backend &amp; Full-Stack Developer">
+<meta property="og:description" content="Backend APIs, databases and full-stack software. Open to client projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2304070a'/%3E%3Ctext x='4' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%2322d3ee'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<noscript><style>.page[hidden]{display:block!important}</style></noscript>
+<style>
+/* ---------- tokens (change --acc to recolor the whole site) ---------- */
+:root{
+  --bg:#04070a; --card:#0a1218; --line:#143039;
+  --text:#d7e6ea; --mute:#7f98a1; --acc:#22d3ee;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+/* ---------- base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:64px}
+body{color:var(--text);font:16px/1.65 var(--sans);min-height:100vh}
+/* soft cyan glow behind everything (delete this block for pure black) */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(820px 440px at 50% -90px,rgba(34,211,238,.15),transparent 70%),
+             radial-gradient(560px 380px at 100% 100%,rgba(34,211,238,.07),transparent 70%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--mono)}
+h3{font-size:16px;margin-bottom:6px}
+p+p{margin-top:10px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#home,.page{animation:in .28s ease}
+/* ---------- icons (inline SVG sprite) ---------- */
+.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+.i.fill{fill:currentColor;stroke:none}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(4,7,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:52px}
+.brand{font:700 15px var(--mono);text-decoration:none}
+.brand span{color:var(--acc)}
+nav{display:flex;gap:18px;font:13px var(--mono)}
+nav a{color:var(--mute);text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--acc)}
+/* ---------- hero ---------- */
+.hero{padding:76px 0 40px}
+.prompt{font:13px var(--mono);color:var(--mute)}
+.prompt b{color:var(--acc);font-weight:400}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.12;margin:14px 0 16px}
+.hero h1 span{color:var(--acc)}
+.lead{max-width:600px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.2 var(--mono);padding:11px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#04070a}
+.btn:disabled{opacity:.6;cursor:wait}
+/* ---------- big cards (home) ---------- */
+.pages{padding:24px 0 64px}
+.label{font:500 13px var(--mono);color:var(--acc);margin-bottom:18px}
+.label::before{content:"// ";color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.big{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:200px;padding:22px;background:rgba(10,18,24,.82);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.big:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 32px rgba(34,211,238,.13)}
+.big .n{position:absolute;top:10px;right:16px;font:700 46px/1 var(--mono);color:rgba(34,211,238,.1)}
+.big .top{display:flex;align-items:center;gap:10px}
+.big .ico{width:20px;height:20px;color:var(--acc)}
+.big .cmd{font:12px var(--mono);color:var(--mute)}
+.big h3{font-size:22px}
+.big p{font-size:14px;color:var(--mute);max-width:34ch}
+.big .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--mono);color:var(--acc)}
+.big .go .i{transition:transform .18s}
+.big:hover .go .i{transform:translateX(3px)}
+/* ---------- inner pages ---------- */
+.page{padding:44px 0 80px}
+.back{display:inline-flex;align-items:center;gap:6px;font:13px var(--mono);color:var(--mute);text-decoration:none;margin-bottom:18px}
+.back:hover{color:var(--acc)}
+.page h2{font-size:clamp(26px,6vw,38px);margin-bottom:24px}
+.page h2::before{content:"// ";color:var(--acc)}
+.card{background:rgba(10,18,24,.82);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card+.card{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}
+.k{font:12px var(--mono);color:var(--mute)}
+.v{font:500 15px var(--mono);margin-top:2px}
+.group+.group{margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;list-style:none}
+.tags li{font:12px var(--mono);padding:3px 9px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--mute)}
+.meta{font:12px var(--mono);color:var(--mute);margin-bottom:10px}
+.notice{margin-top:16px;padding:12px 14px;border-left:3px solid var(--acc);background:var(--bg);font-size:14px;color:var(--mute)}
+.notice .i{color:var(--acc);margin-right:6px}
+.notice b{color:var(--text);font-family:var(--mono);font-weight:500}
+footer{padding:28px 20px 90px;text-align:center;font:12px var(--mono);color:var(--mute);border-top:1px solid var(--line)}
+/* ---------- chat widget ---------- */
+#chat-fab{position:fixed;right:16px;bottom:16px;z-index:50;padding:12px 16px;border:0;border-radius:999px;background:var(--acc);color:#04070a;font:600 13px var(--mono);cursor:pointer;box-shadow:0 4px 22px rgba(34,211,238,.25)}
+#chat{position:fixed;right:16px;bottom:70px;z-index:50;display:none;flex-direction:column;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 90px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.7);overflow:hidden}
+#chat.open{display:flex}
+.chat-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font:600 13px var(--mono)}
+.chat-h button{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+#msgs{flex:1 1 140px;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;font-size:14px}
+.m{max-width:88%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap}
+.m.bot{align-self:flex-start;background:var(--bg)}
+.m.me{align-self:flex-end;background:#0b2a31;border-color:#155563}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.quick button{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);font:12px var(--mono);cursor:pointer}
+.quick button:hover{border-color:var(--acc)}
+#qform{display:grid;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#qform .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#qform input,#qform textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:16px var(--sans)}
+#qform input:focus,#qform textarea:focus{outline:0;border-color:var(--acc)}
+#qform textarea{resize:none}
+.hp{position:absolute;left:-9999px}
+/* ---------- responsive ---------- */
+@media(max-width:640px){.grid{grid-template-columns:1fr}.big{min-height:170px}.hero{padding-top:48px}}
+@media(max-width:400px){nav{gap:10px;font-size:12px}.brand{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<!-- icon sprite: used as <svg class="i"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4V5Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span>&gt;_</span> Matthew24dev</a>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#stack">stack</a>
+      <a href="#work">work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HOME ===== -->
+  <div id="home">
+    <section class="hero">
+      <div class="wrap">
+        <p class="prompt"><b>$</b> whoami</p>
+        <h1><span>Matthew.</span> Backend &amp; full-stack developer.</h1>
+        <p class="lead">Multi-paradigm developer writing reliable software across languages, and learning new technologies every single day.</p>
+        <div class="cta">
+          <button class="btn pri" data-open-chat><svg class="i"><use href="#i-chat"/></svg> Client Query</button>
+          <a class="btn" href="https://github.com/Matthew24dev" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> Matthew24dev</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pages">
+      <div class="wrap">
+        <h2 class="label">pages</h2>
+        <div class="grid">
+
+          <a class="big" href="#about">
+            <span class="n">01</span>
+            <span class="top"><svg class="i ico"><use href="#i-user"/></svg><span class="cmd">~/about</span></span>
+            <div><h3>About</h3><p>Who I am, what I study and how I work.</p></div>
+            <span class="go">open <svg class="i"><use href="#i-right"/></svg></span>
+          </a>
+
+          <a class="big" href="#stack">
+            <span class="n">02</span>
+            <span class="top"><svg class="i ico"><use href="#i-stack"/></svg><span class="cmd">~/stack</span></span>
+            <div><h3>Stack</h3><p>The languages and tools I write in.</p></div>
+            <span class="go">open <svg class="i"><use href="#i-right"/></svg></span>
+          </a>
+
+          <a class="big" href="#work">
+            <span class="n">03</span>
+            <span class="top"><svg class="i ico"><use href="#i-work"/></svg><span class="cmd">~/experience</span></span>
+            <div><h3>Experience</h3><p>Private client projects under NDA, plus two VPN apps.</p></div>
+            <span class="go">open <svg class="i"><use href="#i-right"/></svg></span>
+          </a>
+
+          <a class="big" href="#contact">
+            <span class="n">04</span>
+            <span class="top"><svg class="i ico"><use href="#i-mail"/></svg><span class="cmd">~/contact</span></span>
+            <div><h3>Contact</h3><p>Email and project enquiries.</p></div>
+            <span class="go">open <svg class="i"><use href="#i-right"/></svg></span>
+          </a>
+
+          <a class="big" href="https://github.com/Matthew24dev" target="_blank" rel="noopener">
+            <span class="n">05</span>
+            <span class="top"><svg class="i ico fill"><use href="#i-github"/></svg><span class="cmd">github.com/Matthew24dev</span></span>
+            <div><h3>GitHub</h3><p>Public repositories and activity.</p></div>
+            <span class="go">open <svg class="i"><use href="#i-out"/></svg></span>
+          </a>
+
+          <a class="big" href="#contact" data-open-chat>
+            <span class="n">06</span>
+            <span class="top"><svg class="i ico"><use href="#i-chat"/></svg><span class="cmd">./client_query</span></span>
+            <div><h3>Client Query</h3><p>Send a brief straight to my inbox, with instant answers to common questions.</p></div>
+            <span class="go">start chat <svg class="i"><use href="#i-right"/></svg></span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== PAGE: ABOUT ===== -->
+  <section class="page" id="p-about" hidden>
+    <div class="wrap">
+      <a class="back" href="#home"><svg class="i"><use href="#i-left"/></svg> cd ..</a>
+      <h2>about</h2>
+      <p>I build custom backend APIs, database architectures and full-stack software, and I pick the language that fits the problem rather than the other way around.</p>
+      <p>I&rsquo;m a multi-paradigm developer who writes reliable software across languages, and I learn new technologies every single day.</p>
+      <div class="facts">
+        <div class="card"><div class="k">age</div><div class="v">21</div></div>
+        <div class="card"><div class="k">education</div><div class="v">B.Tech CS, 4th year</div></div>
+        <div class="card"><div class="k">focus</div><div class="v">APIs / databases / networking</div></div>
+        <div class="card"><div class="k">mode</div><div class="v">learning daily</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: STACK ===== -->
+  <section class="page" id="p-stack" hidden>
+    <div class="wrap">
+      <a class="back" href="#home"><svg class="i"><use href="#i-left"/></svg> cd ..</a>
+      <h2>stack</h2>
+      <div class="card">
+        <div class="group">
+          <div class="k">languages</div>
+          <ul class="tags"><li>Java</li><li>Python</li><li>JavaScript</li><li>C</li><li>C++</li><li>C#</li><li>PHP</li><li>SQL</li></ul>
+        </div>
+        <div class="group">
+          <div class="k">runtime &amp; web</div>
+          <ul class="tags"><li>Node.js</li><li>HTML/CSS</li></ul>
+        </div>
+        <div class="group">
+          <div class="k">and more</div>
+          <p style="font-size:14px;color:var(--mute);margin-top:6px">This list is a snapshot. New languages and tools get added continuously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: EXPERIENCE ===== -->
+  <section class="page" id="p-work" hidden>
+    <div class="wrap">
+      <a class="back" href="#home"><svg class="i"><use href="#i-left"/></svg> cd ..</a>
+      <h2>experience</h2>
+
+      <article class="card">
+        <h3>Independent Client Projects</h3>
+        <p class="meta">freelance / private clients</p>
+        <p>Custom backend APIs, database architectures and full-stack software built for private clients.</p>
+        <ul class="tags"><li>API design</li><li>Database architecture</li><li>Full-stack</li></ul>
+        <p class="notice"><svg class="i"><use href="#i-lock"/></svg><b>Confidentiality:</b> client identities and proprietary source code are protected under NDAs and cannot be shared publicly. Architecture and approach can be discussed in general terms.</p>
+      </article>
+
+      <article class="card">
+        <h3>Alpha V2Ray VPN &amp; Lemon VPN</h3>
+        <p class="meta">consumer VPN apps / previously on Google Play Store</p>
+        <p>Development and protocol/networking contributions to both apps. Both were previously available on the Google Play Store.</p>
+        <ul class="tags"><li>V2Ray</li><li>VPN</li><li>Networking</li><li>Protocols</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: CONTACT ===== -->
+  <section class="page" id="p-contact" hidden>
+    <div class="wrap">
+      <a class="back" href="#home"><svg class="i"><use href="#i-left"/></svg> cd ..</a>
+      <h2>contact</h2>
+      <p>Open to client projects. Send a quick brief through the chat widget, or email directly.</p>
+      <div class="cta">
+        <button class="btn pri" data-open-chat><svg class="i"><use href="#i-chat"/></svg> Open Client Query</button>
+        <a class="btn" href="mailto:matthewmurdock0624@gmail.com"><svg class="i"><use href="#i-mail"/></svg> matthewmurdock0624@gmail.com</a>
+        <a class="btn" href="https://github.com/Matthew24dev" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; <span id="yr">2026</span> Matthew24dev &middot; hosted on GitHub Pages</footer>
+<button id="chat-fab" aria-expanded="false" aria-controls="chat">&gt;_ Client Query</button>
+
+<section id="chat" role="dialog" aria-label="Client Query">
+  <div class="chat-h"><span>&gt;_ client_query</span><button id="chat-x" aria-label="Close">&times;</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="qform">
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row">
+      <input name="name" placeholder="Name" required autocomplete="name">
+      <input name="email" type="email" placeholder="Email" required autocomplete="email">
+    </div>
+    <textarea name="message" rows="3" placeholder="Message" required></textarea>
+    <button class="btn pri" type="submit" id="send">Send</button>
+  </form>
+</section>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  /* ---------- pages: tiny hash router ---------- */
+  const home = $('#home'), pages = $$('.page'), links = $$('nav a');
+  const route = () => {
+    const id = location.hash.slice(1);
+    const page = pages.find(p => p.id === 'p-' + id);
+    home.hidden = !!page;
+    pages.forEach(p => p.hidden = p !== page);
+    links.forEach(a => {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', route);
+  route();
+
+  /* ---------- starfield ---------- */
+  const cv = $('#stars'), cx = cv.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, stars = [];
+  const build = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 4800) }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.1 + .3,          // size
+      v: Math.random() * .12 + .02,         // drift speed
+      p: Math.random() * 6.28,              // twinkle phase
+      t: Math.random() * .025 + .006,       // twinkle speed
+      cy: Math.random() < .28               // cyan star?
+    }));
+  };
+  const draw = () => {
+    cx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = .25 + .75 * (.5 + .5 * Math.sin(s.p));
+      cx.fillStyle = s.cy ? `rgba(34,211,238,${a})` : `rgba(215,235,240,${a * .8})`;
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+      if (!calm) {
+        s.p += s.t; s.y -= s.v;
+        if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; }
+      }
+    }
+    if (!calm) requestAnimationFrame(draw);
+  };
+  build(); draw();
+  addEventListener('resize', () => {
+    if (innerWidth !== W || innerHeight > H) { build(); if (calm) draw(); }
+  });
+
+  /* ---------- client query chat ---------- */
+  const chat = $('#chat'), msgs = $('#msgs'), quick = $('#quick');
+  const form = $('#qform'), fab = $('#chat-fab'), send = $('#send');
+
+  const ENDPOINT = 'https://formsubmit.co/ajax/matthewmurdock0624@gmail.com';
+  const GREETING = 'Hi, this is Matthew’s client desk. Pick a topic below or send a message.';
+  const REPLIES = {
+    'Hire for a Project':
+      'Open to backend, API, database and full-stack work. Send a short brief below (scope, preferred stack, timeline) and I’ll reply by email.',
+    'Tech Stack & NDA Policy':
+      'Stack: Java, Python, JavaScript/Node.js, SQL, C, C++, C#, PHP and more.\n\nClient work is under NDA. Client identities and proprietary source code are never shared publicly, but I’m happy to discuss architecture and approach in general terms.',
+    'VPN / Networking':
+      'I contributed development and protocol/networking work to Alpha V2Ray VPN and Lemon VPN, both previously available on the Google Play Store. Ask about it in the form below.'
+  };
+
+  const add = (text, who) => {
+    const d = document.createElement('div');
+    d.className = 'm ' + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  };
+
+  const setOpen = open => {
+    chat.classList.toggle('open', open);
+    fab.setAttribute('aria-expanded', open);
+    if (open && !msgs.children.length) add(GREETING, 'bot');
+  };
+
+  fab.onclick = () => setOpen(!chat.classList.contains('open'));
+  $$('[data-open-chat]').forEach(b => b.onclick = e => { e.preventDefault(); setOpen(true); });
+  $('#chat-x').onclick = () => setOpen(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  Object.keys(REPLIES).forEach(label => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.onclick = () => { add(label, 'me'); setTimeout(() => add(REPLIES[label], 'bot'), 350); };
+    quick.appendChild(b);
+  });
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return; // bot trap
+    send.disabled = true;
+    send.textContent = 'Sending…';
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ ...data, _subject: 'Portfolio inquiry from ' + data.name, _template: 'table' })
+      });
+      const j = await r.json();
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      add(data.message, 'me');
+      add('Sent. I’ll reply to ' + data.email + '.', 'bot');
+      form.reset();
+    } catch (err) {
+      add('Could not send that. Please email matthewmurdock0624@gmail.com directly.', 'bot');
+    } finally {
+      send.disabled = false;
+      send.textContent = 'Send';
+    }
+  };
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

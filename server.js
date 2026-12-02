@@ -8,11 +8,14 @@ const PORT = process.env.PORT || 10000;
 const SELF_URL = process.env.RENDER_EXTERNAL_URL || process.env.SELF_URL || '';
 const PING_EVERY = 10 * 60 * 1000; // Render sleeps free services after 15 idle minutes
 
+// Only these paths are public. server.js, package.json, clients/ etc. stay private.
+const PUBLIC = /^(index\.html|(assets|css|js)\/.+)$/;
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
-  '.svg': 'image/svg+xml',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon'
 };
@@ -33,9 +36,8 @@ const server = http.createServer((req, res) => {
   if (pathname === '/healthz') return reply(res, 200, 'text/plain', 'ok');
   if (pathname === '/') pathname = '/index.html';
 
-  // Only index.html and assets/ are public. server.js, package.json etc. stay private.
   const rel = path.posix.normalize(pathname).replace(/^\/+/, '');
-  if (rel.includes('\0') || (rel !== 'index.html' && !rel.startsWith('assets/'))) {
+  if (rel.includes('\0') || !PUBLIC.test(rel)) {
     return reply(res, 404, 'text/plain', 'Not found');
   }
 

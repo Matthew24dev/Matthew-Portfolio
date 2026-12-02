@@ -8,7 +8,6 @@
 [![github](https://img.shields.io/badge/github-Matthew24dev-22d3ee?style=flat-square&labelColor=0a1218&logo=github&logoColor=white)](https://github.com/Matthew24dev)
 [![mail](https://img.shields.io/badge/mail-matthewmurdock0624%40gmail.com-22d3ee?style=flat-square&labelColor=0a1218&logo=gmail&logoColor=white)](mailto:matthewmurdock0624@gmail.com)
 ![hosting](https://img.shields.io/badge/hosted_on-Render-22d3ee?style=flat-square&labelColor=0a1218)
-![node](https://img.shields.io/badge/node-%E2%89%A518-22d3ee?style=flat-square&labelColor=0a1218&logo=nodedotjs&logoColor=white)
 ![status](https://img.shields.io/badge/status-open_to_client_projects-22d3ee?style=flat-square&labelColor=0a1218)
 
 Multi-paradigm developer writing reliable software across languages, and learning something new every day.
@@ -95,7 +94,7 @@ The same small health-check tool, written once per language. Each one requests `
 | C++ | [`clients/cpp/ping.cpp`](clients/cpp/ping.cpp) |
 | C# | [`clients/csharp/Program.cs`](clients/csharp/Program.cs) |
 | SQL | [`clients/sql/uptime.sql`](clients/sql/uptime.sql) (uptime queries) |
-| HTML / CSS / JS | [`index.html`](index.html) (the website itself) |
+| HTML / CSS / JS | [`index.html`](index.html), [`css/style.css`](css/style.css), [`js/app.js`](js/app.js) (the website) |
 
 ```bash
 python3 clients/python/ping.py
@@ -124,17 +123,18 @@ The fastest way is the Client Query chat on the live site, or email.
 
 - Black and cyan theme with a star background
 - Big cards on the home screen that open in-site pages: `/#about` `/#stack` `/#services` `/#work` `/#code` `/#contact`
+- Command menu: press `/` or `Ctrl+K` (or tap the button) to jump to any page or run an action
 - A Code page with a tab per language that loads the source files live from this repo
 - "Client Query" chat box with quick replies and a contact form that sends to my email through [FormSubmit](https://formsubmit.co), so no backend is needed
 - A footer line that shows whether the server is online and how fast it answered
-- One HTML file, no framework, no build step
+- No framework, no build step: plain HTML, CSS and JavaScript
 - Runs on Render as a small Node server that pings itself to stay awake
 
 | Route | Returns |
 | :--- | :--- |
 | `/` | `index.html` |
+| `/css/*` `/js/*` `/assets/*` | static files |
 | `/healthz` | `ok` (used by the pinger) |
-| `/assets/*` | static files |
 
 ---
 
@@ -166,7 +166,11 @@ Matthew-Portfolio
 │   ├── sql
 │   │   └── uptime.sql
 │   └── README.md
-├── index.html              the whole site (HTML, CSS and JS)
+├── css
+│   └── style.css           site styles
+├── js
+│   └── app.js              router, starfield, chat, code viewer, command menu
+├── index.html              site markup
 ├── package.json
 ├── README.md
 └── server.js               static server + self-ping for Render
